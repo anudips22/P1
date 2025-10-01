@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Wish for You!</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  body, html {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    width: 100vw;
+    background-color: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    position: relative;
+  }
+
+  .slideshow {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .slideshow img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 2s ease-in-out;
+  }
+
+  .slideshow img.active {
+    opacity: 1;
+  }
+
+  #startButton {
+    padding: 25px 50px;
+    font-size: 30px;
+    font-weight: bold;
+    background-color: #ff69b4;
+    color: white;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+    transition: transform 0.3s, background-color 0.3s;
+    z-index: 1000;
+  }
+
+  #startButton:hover {
+    transform: scale(1.1);
+    background-color: #ff1493;
+  }
+
+  #mainContent {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    z-index: 2;
+    height: 100%;
+    width: 100%;
+  }
+
+  /* Stylish Click Me button */
+  #clickMeBtn {
+    padding: 30px 60px;
+    font-size: 36px;
+    font-weight: bold;
+    background: linear-gradient(45deg, #ff0066, #ffcc00, #00ffcc, #6600ff);
+    background-size: 400% 400%;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    box-shadow: 0 5px 30px rgba(0,0,0,0.5);
+    animation: gradientBG 8s ease infinite, pulse 1.5s infinite;
+    text-align: center;
+  }
+
+  #clickMeBtn:hover {
+    transform: scale(1.1);
+  }
+
+  @keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1);}
+    50% { transform: scale(1.1);}
+    100% { transform: scale(1);}
+  }
+
+  /* Confetti container */
+  .confetti {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    top: 0;
+    left: 0;
+    z-index: 1;
+  }
+
+  .confetti-piece {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    opacity: 0.8;
+    transform: rotate(0deg);
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(100vh) rotate(360deg); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Start Button -->
+<button id="startButton">Click to Enter & Play Music</button>
+
+<div id="mainContent">
+  <div class="slideshow">
+    <img src="ruya1.jpg" class="active" alt="Photo 1">
+    <img src="ruya2.jpg" alt="Photo 2">
+    <img src="ruya3.jpg" alt="Photo 3">
+    <img src="ruya4.jpg" alt="Photo 4">
+    <img src="ruya5.jpg" alt="Photo 5">
+    <img src="ruya6.jpg" alt="Photo 6">
+  </div>
+  <button id="clickMeBtn" onclick="openPDF()">Click Me!</button>
+</div>
+
+<!-- Confetti container -->
+<div class="confetti" id="confetti"></div>
+
+<!-- Audio -->
+<audio id="myAudio" src="Dog.mp3" loop></audio>
+
+<script>
+  // Slideshow
+  const slides = document.querySelectorAll('.slideshow img');
+  let currentIndex = 0;
+
+  function showNextSlide() {
+    slides[currentIndex].classList.remove('active');
+    currentIndex = (currentIndex + 1) % slides.length;
+    slides[currentIndex].classList.add('active');
+  }
+
+  setInterval(showNextSlide, 4000);
+
+  // Start button logic
+  const startButton = document.getElementById('startButton');
+  const mainContent = document.getElementById('mainContent');
+  const audio = document.getElementById('myAudio');
+  const confettiContainer = document.getElementById('confetti');
+
+  startButton.addEventListener('click', () => {
+    audio.play().catch(() => {
+      alert("Audio could not autoplay due to browser restrictions.");
+    });
+    startButton.style.display = 'none';
+    mainContent.style.display = 'flex';
+    startConfetti();
+  });
+
+  function openPDF() {
+    window.open('Use your Brain to read.pdf', '_blank');
+  }
+
+  // Confetti
+  function startConfetti() {
+    for (let i = 0; i < 150; i++) {
+      const piece = document.createElement('div');
+      piece.classList.add('confetti-piece');
+      piece.style.backgroundColor = `hsl(${Math.random()*360}, 100%, 50%)`;
+      piece.style.left = Math.random() * 100 + 'vw';
+      piece.style.animationDuration = (2 + Math.random()*3) + 's';
+      piece.style.width = (5 + Math.random()*10) + 'px';
+      piece.style.height = (5 + Math.random()*10) + 'px';
+      piece.style.opacity = Math.random();
+      confettiContainer.appendChild(piece);
+    }
+  }
+</script>
+
+</body>
+</html>
+
+
